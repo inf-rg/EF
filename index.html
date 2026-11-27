@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informatik am Rhein-Gymnasium</title>
+<meta name="description" content="Zusätzliche Materialien für den Informatikunterricht am Rhein-Gymnasium">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --ink:#15181e; --muted:#5b6271; --line:#dfe3ea;
+  --brand:#1f4e8c; --brand-soft:#e7eef8;
+  --java:#2f7d4f; --java-soft:#e5f3ea;
+  --ki:#7a3fb0; --ki-soft:#f1e8fa;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1218; --surface:#171b23; --ink:#e9ecf2; --muted:#a2a9b8; --line:#2a303c;
+    --brand:#7fa8e6; --brand-soft:#1a2639;
+    --java:#6fcf96; --java-soft:#16281e;
+    --ki:#c39af0; --ki-soft:#261b33;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1218; --surface:#171b23; --ink:#e9ecf2; --muted:#a2a9b8; --line:#2a303c;
+  --brand:#7fa8e6; --brand-soft:#1a2639;
+  --java:#6fcf96; --java-soft:#16281e;
+  --ki:#c39af0; --ki-soft:#261b33;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15;margin:0;letter-spacing:-.01em}
+.container{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Kopfzeile */
+.topbar{background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar .container{display:flex;align-items:center;gap:14px;min-height:72px}
+.logo{height:48px;width:auto;display:block}
+.logo-fallback{display:none;width:48px;height:48px;border-radius:10px;background:var(--brand);color:#fff;
+  font:600 18px/48px "Source Serif 4",serif;text-align:center}
+.school{display:flex;flex-direction:column;line-height:1.25}
+.school strong{font-size:16px}
+.school span{font-size:14px;color:var(--muted)}
+
+/* Einleitung */
+.hero{padding:56px 0 40px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:18ch}
+.hero p{font-size:18px;color:var(--muted);max-width:60ch;margin:16px 0 0}
+
+/* Themenbereiche */
+.topic{padding:8px 0 40px}
+.topic-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:20px}
+.topic-head h2{font-size:26px}
+.topic-head span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+
+.card{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:22px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(15,25,45,.25);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card .icon{width:52px;height:52px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-size:13px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+.go{font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px}
+.card:hover .go svg{transform:translateX(3px)}
+.go svg{transition:transform .15s ease}
+.java{--accent:var(--java);--accent-soft:var(--java-soft)}
+.ki{--accent:var(--ki);--accent-soft:var(--ki-soft)}
+
+.card.soon{border-style:dashed;background:transparent;--accent:var(--muted);--accent-soft:var(--line)}
+.card.soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:24px 0 40px}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <img class="logo" src="assets/logo-rhein-gymnasium.png" alt="Logo des Rhein-Gymnasiums"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div class="logo-fallback" aria-hidden="true">RG</div>
+    <div class="school">
+      <strong>Rhein-Gymnasium</strong>
+      <span>Fachschaft Informatik</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="eyebrow">Materialsammlung</span>
+    <h1>Zusätzliche Materialien für den Informatikunterricht</h1>
+    <p>Hier werden Übungen, interaktive Werkzeuge und Arbeitsmaterialien gesammelt, die den Informatikunterricht
+       ergänzen. Alle Angebote laufen direkt im Browser, auch auf dem iPad, ohne Installation.</p>
+  </section>
+
+  <section class="topic java" aria-labelledby="t-java">
+    <div class="topic-head"><h2 id="t-java">Programmieren mit Java</h2><span>Einstieg in die Programmierung</span></div>
+    <div class="grid">
+      <a class="card java" href="Turtle/Java-Turtle-Editor-Serien-ohne-Loesungen.html">
+        <div class="icon" aria-hidden="true">
+          <!-- Schildkröte -->
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="15" cy="17" rx="9" ry="7"/><path d="M10 13l5 4 5-4M15 17v6"/>
+            <circle cx="27" cy="16" r="2.5"/><path d="M24 16h.5M9 23l-2 3M21 23l2 3M9 11l-2-3M21 11l2-3M6 17H3"/>
+          </svg>
+        </div>
+        <h3>Java-Turtle-Editor</h3>
+        <p>Mit einer Turtle Figuren zeichnen und dabei Anweisungen, Schleifen, Farben und Verzweigungen in Java kennenlernen.
+           Fünf Aufgabenserien mit steigendem Anspruch.</p>
+        <div class="tags"><span class="tag">Sequenz</span><span class="tag">Schleifen</span><span class="tag">if-else &amp; switch</span></div>
+        <span class="go">Editor öffnen
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="topic ki" aria-labelledby="t-ki">
+    <div class="topic-head"><h2 id="t-ki">Künstliche Intelligenz</h2><span>Wie KI-Systeme arbeiten</span></div>
+    <div class="grid">
+      <a class="card ki" href="KI/Uebung_diskriminative_generative_KI.html">
+        <div class="icon" aria-hidden="true">
+          <!-- Netz -->
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="6" cy="9" r="2.5"/><circle cx="6" cy="23" r="2.5"/><circle cx="16" cy="6" r="2.5"/>
+            <circle cx="16" cy="16" r="2.5"/><circle cx="16" cy="26" r="2.5"/><circle cx="26" cy="16" r="2.5"/>
+            <path d="M8.3 9.8l5.4-3M8.3 10.2l5.4 5M8.3 22l5.4-5M8.3 23.8l5.4 1.6M18.4 7l5.4 7.6M18.5 16h5M18.4 25l5.4-7.6"/>
+          </svg>
+        </div>
+        <h3>Diskriminativ oder generativ?</h3>
+        <p>KI-Systeme zuordnen, Merkmale sortieren und die Unterschiede zwischen entscheidenden und erzeugenden Systemen erläutern.</p>
+        <div class="tags"><span class="tag">Klassifikation</span><span class="tag">Sprachmodelle</span><span class="tag">Grenzfälle</span></div>
+        <span class="go">Übung öffnen
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <div class="card soon">
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <h3>Weitere Materialien folgen</h3>
+        <p>Diese Sammlung wächst im Laufe des Schuljahres.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">Rhein-Gymnasium · Fachschaft Informatik</div>
+</footer>
+
+</body>
+</html>
