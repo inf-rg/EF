@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diskriminativ oder generativ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and clear, for EF/Q students on iPads
+   IDEA a sorting desk: each AI system is a card that lands in the "Entscheiden" or the "Erzeugen" tray
+   PICTURE the sorting exercise itself, cards with two big tray buttons, coloured by the tray they land in
+   COLOUR white ground, ink #14110f, ultramarine = diskriminativ, vermilion = generativ, cool grey
+   TYPE Spectral 600 for titles, Inter for everything else
+   LAYOUT laptop: exercises left, sticky cheat sheet right; phone: title, progress, exercises, cheat sheet folded */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mut:light-dark(#5b5e6b,#a3a6b8);--line:light-dark(#dcdde3,#2b2e40);--card:light-dark(#f6f6f9,#151729);--d:light-dark(#1d2bd8,#7d87ff);--dl:light-dark(#e8eaff,#1c2150);--g:light-dark(#d2401f,#ff8a6b);--gl:light-dark(#fde9e3,#3a1d17);--ok:light-dark(#11723a,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:28px;margin-bottom:6px}
+h3{font-size:20px}
+p{margin:.4em 0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{background:var(--d);color:#fff;padding-bottom:28px}
+.top .lz{max-width:62ch;font-size:17px;opacity:.95}
+.top .lz b{font-weight:600}
+.meter{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:16px;font-size:15px}
+.bar{height:8px;width:180px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden;align-self:center}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:2px;scrollbar-width:none}
+nav.scroll a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:rgba(255,255,255,.18)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;max-width:1240px;margin:0 auto}
+main section{padding-top:28px}
+main section+section{border-top:1px solid var(--line);margin-top:32px}
+.intro{color:var(--mut);max-width:65ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:background .2s,border-color .2s}
+.c.D{background:var(--dl);border-color:var(--d)}
+.c.G{background:var(--gl);border-color:var(--g)}
+.c h3 span{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:var(--mut);margin-right:6px}
+.tray{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:8px 12px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--d) 55%,transparent);outline-offset:2px}
+button.td[aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}
+button.tg[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ghost{background:transparent}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:2px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fb{font-size:15px;border-radius:8px;padding:10px 12px;background:var(--bg);border-left:4px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stm{display:grid;gap:8px;margin-top:14px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px}
+.st .tray{grid-template-columns:auto auto}
+.st .tray button{min-width:96px}
+.st.okk{border-color:var(--ok)}.st.nok{border-color:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.chk label{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400;color:var(--ink);margin:6px 0}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+aside{position:sticky;top:16px;align-self:start;padding-top:28px}
+.sheet{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .h{padding:12px 16px;font-family:Spectral,serif;font-size:20px;font-weight:600;border-bottom:1px solid var(--line)}
+.def{padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.def.d{border-left:6px solid var(--d)}.def.g{border-left:6px solid var(--g)}
+.def b{display:block;font-size:16px}
+.def.d b{color:var(--d)}.def.g b{color:var(--g)}
+.def i{display:block;margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+.sheet details{margin:0;padding:10px 16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{color:var(--mut);font-size:13px}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;padding-top:20px}}
+@media(max-width:600px){.two{grid-template-columns:1fr}.st{grid-template-columns:1fr}.st .tray{grid-template-columns:1fr 1fr}.bar{width:120px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <h1>Diskriminativ oder generativ?</h1>
+  <p class="lz"><b>Lernziel:</b> Du erläuterst die Unterschiede zwischen diskriminativen und generativen KI-Systemen an vorgegebenen Beispielen.</p>
+  <div class="meter" aria-live="polite">
+    <span id="m1">Zuordnung: 0 von 8 richtig</span><span class="bar"><i id="b1"></i></span>
+    <span id="m2">Merkmale: 0 von 10 richtig</span>
+  </div>
+  <nav class="scroll" aria-label="Übungen">
+    <a href="#ue1">1 Zuordnen</a><a href="#ue2">2 Merkmale</a><a href="#ue3">3 Erläutern</a><a href="#ue4">4 Grenzfälle</a><a href="#abgabe">Abgabe</a>
+  </nav>
+</header>
+
+<div class="band" style="padding-top:0">
+<div class="wrap">
+<main>
+  <section id="ue1">
+    <h2>1 Zuordnen und begründen</h2>
+    <p class="intro">Lege jedes System in die richtige Ablage. Trage Eingabe und Ausgabe ein und begründe deine Entscheidung. Dann prüfe.</p>
+    <div class="cards" id="cards"></div>
+    <div class="row"><button class="pri" id="checkAll">Alle prüfen</button></div>
+  </section>
+
+  <section id="ue2">
+    <h2>2 Merkmale sortieren</h2>
+    <p class="intro">Zu welcher Art von KI-System passt die Aussage?</p>
+    <div class="stm" id="stm"></div>
+    <div class="row"><button class="pri" id="checkSt">Prüfen</button><span id="stRes" aria-live="polite"></span></div>
+  </section>
+
+  <section id="ue3">
+    <h2>3 Unterschiede erläutern</h2>
+    <p class="intro">Wähle ein Beispielpaar. Erläutere die Unterschiede an mindestens drei Merkmalen (Leitfrage, Ausgabe, mögliche Ergebnisse, Prüfen der Qualität, typischer Fehler).</p>
+    <label for="pair">Beispielpaar</label>
+    <select id="pair"></select>
+    <div class="panel two" id="pairShow"></div>
+    <p style="margin-top:12px"><label for="erl">Deine Erläuterung</label></p>
+    <textarea id="erl" style="min-height:160px" placeholder="Das System … ist diskriminativ, weil es … einer der Klassen … zuordnet. Im Unterschied dazu erzeugt das System … einen neuen … . Daraus folgt, dass …"></textarea>
+    <div class="panel chk">
+      <h3 style="font-size:17px;margin-bottom:4px">Checkliste</h3>
+      <label><input type="checkbox" id="k1"> Ich nenne beide Systeme und ordne sie zu.</label>
+      <label><input type="checkbox" id="k2"> Ich vergleiche mindestens drei Merkmale.</label>
+      <label><input type="checkbox" id="k3"> Ich nenne jeweils die Ausgabe des Systems.</label>
+      <label><input type="checkbox" id="k4"> Ich ziehe eine Folgerung („Daraus folgt …“, „Deshalb …“).</label>
+    </div>
+    <details><summary>Musterlösung zeigen</summary><div class="fb ok" id="muster"></div></details>
+  </section>
+
+  <section id="ue4">
+    <h2>4 Grenzfälle</h2>
+    <p class="intro">Hier gibt es nicht immer eine eindeutige Antwort. Entscheidend ist eine gute Begründung über Eingabe und Ausgabe.</p>
+    <div id="edge"></div>
+  </section>
+
+  <section id="abgabe">
+    <h2>Abgabe</h2>
+    <p class="intro">Deine Antworten werden in diesem Browser zwischengespeichert. Kopiere sie zur Abgabe, z. B. in Teams oder eine Mail an deine Lehrkraft.</p>
+    <label for="nm">Dein Name</label>
+    <input id="nm" autocomplete="name" style="max-width:360px">
+    <div class="row"><button class="pri" id="copy">Antworten kopieren</button><button class="ghost" id="reset">Alles zurücksetzen</button></div>
+    <div class="panel" id="confirm" hidden>
+      <p>Wirklich alle Antworten löschen?</p>
+      <div class="row"><button id="yes">Ja, löschen</button><button class="ghost" id="no">Abbrechen</button></div>
+    </div>
+  </section>
+</main>
+
+<aside>
+  <div class="sheet">
+    <div class="h">Spickzettel</div>
+    <div class="def d"><b>Diskriminativ</b>ordnet eine Eingabe einer von mehreren vorgegebenen Klassen zu oder sagt einen Wert voraus. Ausgabe: eine <strong>Entscheidung</strong>.<i>„Zu welcher Klasse gehört diese Eingabe?“</i></div>
+    <div class="def g"><b>Generativ</b>erzeugt neue Inhalte wie Text, Bild, Ton oder Code, Schritt für Schritt nach Wahrscheinlichkeiten. Ausgabe: ein <strong>neues Produkt</strong>.<i>„Wie könnte eine passende neue Ausgabe aussehen?“</i></div>
+    <details><summary>Vergleichstabelle</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Merkmal</th><th>Diskriminativ</th><th>Generativ</th></tr></thead>
+        <tbody>
+          <tr><td>Ausgabe</td><td>Klasse, Ja/Nein, Zahl</td><td>Text, Bild, Ton, Code</td></tr>
+          <tr><td>Mögliche Ergebnisse</td><td>festgelegt, begrenzt</td><td>offen, fast unbegrenzt</td></tr>
+          <tr><td>Gleiche Eingabe zweimal</td><td>meist gleiche Ausgabe</td><td>oft verschieden</td></tr>
+          <tr><td>Qualität prüfen</td><td>gut messbar mit Testdaten</td><td>schwer messbar</td></tr>
+          <tr><td>Typischer Fehler</td><td>falsche Zuordnung</td><td>erfundene Inhalte</td></tr>
+          <tr><td>Verfahren</td><td>Entscheidungsbaum, k-nächste Nachbarn</td><td>Sprachmodelle, Bildgeneratoren</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <details><summary>Selbst ausprobieren</summary>
+      <p><a href="https://quickdraw.withgoogle.com/">Quick, Draw!</a> erkennt Zeichnungen (diskriminativ).</p>
+      <p><a href="https://www.soekia.ch/GPT/">SoekiaGPT</a> zeigt, wie ein Sprachmodell Text erzeugt (generativ).</p>
+    </details>
+  </div>
+</aside>
+</div>
+</div>
+<footer class="band" style="padding-top:0">Passt zu Kap. 1.3 und 5.1/5.2 des Klett-Themenhefts „Künstliche Intelligenz und Maschinelles Lernen“.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SYS=[
+ {id:'A',n:'Gesichtsentsperrung am Smartphone',a:'D',e:'Kamerabild des Gesichts',o:'„Besitzer“ oder „nicht Besitzer“',w:'Das System entscheidet zwischen zwei festen Klassen. Es erzeugt nichts Neues.'},
+ {id:'B',n:'Chatbot, der Hausaufgabenfragen beantwortet',a:'G',e:'Frage als Text',o:'neuer Antworttext',w:'Die Antwort wird Wort für Wort neu erzeugt und kann bei gleicher Frage anders ausfallen.'},
+ {id:'C',n:'Pflanzenbestimmungs-App',a:'D',e:'Foto einer Pflanze',o:'Name der Pflanzenart',w:'Das Foto wird einer der bekannten Pflanzenarten (Klassen) zugeordnet.'},
+ {id:'D',n:'Programm, das aus einem Foto ein Comicbild macht',a:'G',e:'Foto',o:'neues Bild im Comicstil',w:'Es entsteht ein neues Bild, das es vorher nicht gab.'},
+ {id:'E',n:'Einstufung von Kreditanträgen',a:'D',e:'Daten des Antrags',o:'„riskant“ oder „unbedenklich“',w:'Der Antrag wird einer von zwei vorgegebenen Klassen zugeordnet.'},
+ {id:'F',n:'Programm, das einen Text vorliest',a:'G',e:'Text',o:'neue Sprachaufnahme',w:'Aus dem Text wird eine neue Tonaufnahme erzeugt.'},
+ {id:'G',n:'Betrugserkennung bei Kartenzahlungen',a:'D',e:'Daten der Zahlung',o:'„Betrug“ oder „kein Betrug“',w:'Jede Zahlung wird einer von zwei Klassen zugeordnet.'},
+ {id:'H',n:'Tool, das aus Stichpunkten Folien erstellt',a:'G',e:'Stichpunkte',o:'neue Folien mit Text und Layout',w:'Text und Gestaltung der Folien werden neu erzeugt.'}
+];
+const STM=[
+ ['Die Ausgabe ist eine von wenigen vorher festgelegten Klassen.','D'],
+ ['Bei gleicher Eingabe kann jedes Mal etwas anderes herauskommen.','G'],
+ ['Mit Testdaten lässt sich gut zählen, wie oft das System richtig liegt.','D'],
+ ['Das System wählt Schritt für Schritt das wahrscheinlich nächste Wort.','G'],
+ ['Ein typischer Fehler: Eine wichtige Mail landet im Spam-Ordner.','D'],
+ ['Ein typischer Fehler: Es klingt überzeugend, ist aber erfunden.','G'],
+ ['Ein Entscheidungsbaum ist ein Beispiel für ein solches Verfahren.','D'],
+ ['Die Menge möglicher Ergebnisse ist praktisch unbegrenzt.','G'],
+ ['Es beantwortet die Frage „Zu welcher Klasse gehört das?“','D'],
+ ['Es liefert ein Produkt, das es vorher so nicht gab.','G']
+];
+const PAIRS=[
+ ['E-Mail','Spamfilter: E-Mail → „Spam“ oder „kein Spam“','Antwortassistent: E-Mail → Entwurf einer Antwort'],
+ ['Bilder','Bilderkennung: Foto → „Hund“, „Katze“ oder „Vogel“','Bildgenerator: „Ein Hund im Weltall“ → neues Bild'],
+ ['Medizin','Diagnosehilfe: Röntgenbild → „auffällig“ oder „unauffällig“','Arztbrief-Assistent: Stichpunkte → ausformulierter Bericht'],
+ ['Musik','Genre-Erkennung: Musikstück → „Rock“, „Jazz“ oder „Klassik“','Musikgenerator: Gedicht → Vertonung als Melodie'],
+ ['Programmieren','Fehlererkennung: Code → „enthält Fehler“ oder „fehlerfrei“','Code-Assistent: Aufgabenbeschreibung → neuer Java-Code']
+];
+const EDGE=[
+ {q:'Ein Chatbot wird gefragt: „Ist diese E-Mail Spam? Antworte nur mit Ja oder Nein.“ Ist das System jetzt diskriminativ?',s:'Das System bleibt generativ: Es erzeugt Text, der hier nur „Ja“ oder „Nein“ lautet. Es wird für eine Klassifikationsaufgabe genutzt. Die Antwort kann bei gleicher Eingabe variieren. Art des Systems und Art der Aufgabe sind also zu unterscheiden.'},
+ {q:'Eine Spracherkennung wandelt gesprochene Sprache in geschriebenen Text um. Entscheidet sie oder erzeugt sie?',s:'Echter Grenzfall. Klassische Spracherkennung ordnet Laute Wörtern zu und gilt als diskriminativ. Moderne Systeme erzeugen den Text oft wie ein Sprachmodell Wort für Wort. Beide Antworten sind richtig, wenn sie über Eingabe und Ausgabe begründet werden.'},
+ {q:'Warum ist es bei generativen Systemen schwieriger, mit Testdaten zu prüfen, ob sie „richtig“ arbeiten?',s:'Bei diskriminativen Systemen gibt es zu jedem Testdatensatz eine richtige Klasse zum Vergleich. Bei generativen Systemen gibt es viele gute Ausgaben, also keine einzelne richtige Lösung.'}
+];
+const KW={D:/klasse|ordne|zuordn|entscheid|kategor|erkenn|unterscheid|ja.{0,4}nein|einstuf|bestimm/i,G:/erzeug|neu|generier|erstell|schreib|produz/i};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={c:{},st:{},pair:0,erl:'',k:{},edge:{},nm:''};
+try{const x=JSON.parse(localStorage.getItem('dg-uebung')||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('dg-uebung',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+
+/* Übung 1 */
+$('cards').innerHTML=SYS.map(s=>`<article class="c" id="c${s.id}">
+ <h3><span>${s.id}</span>${esc(s.n)}</h3>
+ <div class="tray" role="group" aria-label="Ablage">
+  <button class="td" data-c="${s.id}" data-v="D" aria-pressed="false">diskriminativ</button>
+  <button class="tg" data-c="${s.id}" data-v="G" aria-pressed="false">generativ</button>
+ </div>
+ <div class="two">
+  <div><label for="e${s.id}">Eingabe</label><input id="e${s.id}" data-c="${s.id}" data-f="e"></div>
+  <div><label for="o${s.id}">Ausgabe</label><input id="o${s.id}" data-c="${s.id}" data-f="o"></div>
+ </div>
+ <div><label for="w${s.id}">Begründung</label><textarea id="w${s.id}" data-c="${s.id}" data-f="w" placeholder="Das System ist …, weil es …"></textarea></div>
+ <div class="row" style="margin:0"><button class="ghost" data-chk="${s.id}">Prüfen</button></div>
+ <div class="fb" id="f${s.id}" hidden></div>
+</article>`).join('');
+const cs=id=>S.c[id]||(S.c[id]={v:'',e:'',o:'',w:'',ok:null});
+function paint(id){const c=cs(id),el=$('c'+id);el.classList.toggle('D',c.v==='D');el.classList.toggle('G',c.v==='G');
+ el.querySelectorAll('.tray button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===c.v)));
+ ['e','o','w'].forEach(f=>{const i=$(f+id);if(i.value!==c[f])i.value=c[f]})}
+function check(id){const s=SYS.find(x=>x.id===id),c=cs(id),f=$('f'+id);f.hidden=false;
+ if(!c.v){f.className='fb no';f.innerHTML='<b class="no">Noch nicht zugeordnet.</b> Wähle zuerst eine Ablage.';return}
+ const ok=c.v===s.a;c.ok=ok;const art=s.a==='D'?'diskriminativ':'generativ';let h='';
+ if(ok)h=`<b class="ok">Richtig, ${art}.</b> `;else h=`<b class="no">Noch einmal überlegen.</b> Was gibt das System aus: eine Entscheidung oder etwas Neues? `;
+ const w=c.w.trim();
+ if(!w)h+='Ergänze noch eine Begründung.';
+ else if(w.length<25)h+='Deine Begründung ist sehr kurz. Nenne, was das System ausgibt.';
+ else if(!KW[c.v].test(w))h+=c.v==='D'?'Tipp: Sage in der Begründung, welchen Klassen das System die Eingabe zuordnet.':'Tipp: Sage in der Begründung, was das System neu erzeugt.';
+ else h+='Deine Begründung bezieht sich auf die Ausgabe. Gut!';
+ if(ok)h+=`<br><span style="color:var(--mut)">Muster: Eingabe: ${esc(s.e)}. Ausgabe: ${esc(s.o)}. ${esc(s.w)}</span>`;
+ f.className='fb '+(ok?'ok':'no');f.innerHTML=h;meter();save()}
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v){const c=cs(b.dataset.c);c.v=c.v===b.dataset.v?'':b.dataset.v;c.ok=null;$('f'+b.dataset.c).hidden=true;paint(b.dataset.c);meter();save()}
+ if(b.dataset.chk)check(b.dataset.chk)});
+$('cards').addEventListener('input',e=>{const t=e.target;if(!t.dataset.f)return;cs(t.dataset.c)[t.dataset.f]=t.value;save()});
+$('checkAll').addEventListener('click',()=>{SYS.forEach(s=>check(s.id));const n=SYS.filter(s=>cs(s.id).ok).length;toast(n+' von 8 richtig zugeordnet')});
+
+/* Übung 2 */
+$('stm').innerHTML=STM.map((s,i)=>`<div class="st" id="s${i}"><span>${esc(s[0])}</span>
+ <div class="tray"><button class="td" data-s="${i}" data-v="D" aria-pressed="false">diskriminativ</button><button class="tg" data-s="${i}" data-v="G" aria-pressed="false">generativ</button></div></div>`).join('');
+function paintSt(){STM.forEach((s,i)=>{$('s'+i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S.st[i]===b.dataset.v)))})}
+$('stm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.s;S.st[i]=S.st[i]===b.dataset.v?'':b.dataset.v;$('s'+i).classList.remove('okk','nok');paintSt();save()});
+let stChecked=false;
+$('checkSt').addEventListener('click',()=>{let n=0;STM.forEach((s,i)=>{const el=$('s'+i),ok=S.st[i]===s[1];if(ok)n++;el.classList.toggle('okk',ok);el.classList.toggle('nok',!ok)});stChecked=true;$('stRes').textContent=n+' von 10 richtig'+(n===10?'. Stark!':'. Rot markierte Aussagen noch einmal ansehen.');meter()});
+
+/* Übung 3 */
+$('pair').innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('');
+function showPair(){const p=PAIRS[S.pair];$('pair').value=S.pair;
+ $('pairShow').innerHTML=`<div class="def d" style="border-bottom:0"><b>Diskriminativ</b>${esc(p[1])}</div><div class="def g" style="border-bottom:0"><b>Generativ</b>${esc(p[2])}</div>`;
+ const d=p[1].split(':')[0],g=p[2].split(':')[0];
+ $('muster').innerHTML=`<p>Das System „${esc(d)}“ ist diskriminativ, weil es die Eingabe einer von wenigen festgelegten Klassen zuordnet. Das System „${esc(g)}“ ist dagegen generativ, denn es erzeugt einen neuen Inhalt, den es vorher nicht gab.</p><p>Die Leitfrage ist also verschieden: „Zu welcher Klasse gehört die Eingabe?“ gegenüber „Wie sieht eine passende neue Ausgabe aus?“ Die möglichen Ergebnisse sind beim diskriminativen System begrenzt, beim generativen fast unbegrenzt.</p><p>Daraus folgt, dass sich die Qualität des diskriminativen Systems mit Testdaten gut messen lässt, weil es zu jedem Beispiel eine richtige Klasse gibt. Beim generativen System gibt es viele gute Ausgaben, deshalb ist die Bewertung schwieriger. Typische Fehler sind eine falsche Zuordnung bzw. überzeugend klingende, aber falsche Inhalte.</p>`}
+$('pair').addEventListener('change',e=>{S.pair=+e.target.value;showPair();save()});
+$('erl').value=S.erl;$('erl').addEventListener('input',e=>{S.erl=e.target.value;save()});
+['k1','k2','k3','k4'].forEach(k=>{$(k).checked=!!S.k[k];$(k).addEventListener('change',e=>{S.k[k]=e.target.checked;save()})});
+
+/* Übung 4 */
+$('edge').innerHTML=EDGE.map((x,i)=>`<div class="panel"><p style="margin-top:0"><b>${i+1}.</b> ${esc(x.q)}</p>
+ <label for="x${i}">Deine Antwort mit Begründung</label><textarea id="x${i}" data-x="${i}"></textarea>
+ <details><summary>Lösungsidee zeigen</summary><div class="fb ok">${esc(x.s)}</div></details></div>`).join('');
+EDGE.forEach((x,i)=>{$('x'+i).value=S.edge[i]||''});
+$('edge').addEventListener('input',e=>{const t=e.target;if(t.dataset.x!==undefined){S.edge[t.dataset.x]=t.value;save()}});
+
+/* Fortschritt */
+function meter(){const n=SYS.filter(s=>cs(s.id).ok).length;$('m1').textContent=`Zuordnung: ${n} von 8 richtig`;$('b1').style.width=(n/8*100)+'%';
+ if(stChecked){const m=STM.filter((s,i)=>S.st[i]===s[1]).length;$('m2').textContent=`Merkmale: ${m} von 10 richtig`}}
+
+/* Abgabe */
+$('nm').value=S.nm;$('nm').addEventListener('input',e=>{S.nm=e.target.value;save()});
+function text(){const L=['Übung: Diskriminativ oder generativ?','Name: '+(S.nm||'-'),'','1 Zuordnen und begründen'];
+ SYS.forEach(s=>{const c=cs(s.id);L.push(`${s.id}) ${s.n}: ${c.v==='D'?'diskriminativ':c.v==='G'?'generativ':'-'}${c.ok===true?' (richtig)':c.ok===false?' (falsch)':''}`,`   Eingabe: ${c.e||'-'} | Ausgabe: ${c.o||'-'}`,`   Begründung: ${c.w||'-'}`)});
+ L.push('','2 Merkmale');STM.forEach((s,i)=>L.push(`- ${s[0]} → ${S.st[i]==='D'?'diskriminativ':S.st[i]==='G'?'generativ':'-'}`));
+ L.push('','3 Erläuterung (Beispielpaar '+PAIRS[S.pair][0]+')',S.erl||'-','','4 Grenzfälle');EDGE.forEach((x,i)=>L.push(`${i+1}. ${S.edge[i]||'-'}`));return L.join('\n')}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());toast('Antworten kopiert')}catch(e){toast('Kopieren nicht möglich. Bitte Text markieren.')}});
+$('reset').addEventListener('click',()=>{$('confirm').hidden=false});
+$('no').addEventListener('click',()=>{$('confirm').hidden=true});
+$('yes').addEventListener('click',()=>{S={c:{},st:{},pair:0,erl:'',k:{},edge:{},nm:''};save();location.reload()});
+
+SYS.forEach(s=>paint(s.id));paintSt();showPair();meter();
+}
+</script>
+</body>
+</html>
